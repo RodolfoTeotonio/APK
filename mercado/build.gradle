@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'br.rodolfo.mercado'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'br.rodolfo.mercado'
+        minSdk 29
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+}

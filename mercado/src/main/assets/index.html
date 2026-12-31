@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lista de Mercado</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--tx:#17181c;--mu:#6b7080;--ac:#15803d;--on:#fff;--ln:#e3e5ea}
+@media (prefers-color-scheme:dark){:root{--bg:#101114;--card:#1a1c21;--tx:#eceef2;--mu:#9aa0ae;--ac:#4ade80;--on:#052e16;--ln:#2b2e36}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.4 system-ui,sans-serif}
+main{max-width:440px;margin:auto;padding:16px}
+h1{font-size:22px;margin:0 0 4px}
+#cont{color:var(--mu);margin:0 0 12px;font-size:14px}
+textarea,button{font:inherit;color:inherit;border-radius:12px;border:1px solid var(--ln);background:var(--card);padding:12px}
+textarea{width:100%;resize:vertical}
+#add{width:100%;margin:8px 0 16px;background:var(--ac);color:var(--on);border:0;font-weight:600}
+.it{display:flex;align-items:center;background:var(--card);border-radius:12px;margin-bottom:6px}
+.it label{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:14px;overflow-wrap:anywhere}
+.it input{width:24px;height:24px;flex:none;accent-color:var(--ac)}
+.it.ok span{text-decoration:line-through;color:var(--mu)}
+.it button{border:0;background:none;color:var(--mu)}
+#acoes{display:flex;gap:8px;margin-top:12px}
+#acoes button{flex:1;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>Lista de Mercado</h1>
+<p id="cont"></p>
+<textarea id="txt" rows="4" aria-label="Itens" placeholder="Cole ou digite a lista, um item por linha"></textarea>
+<button id="add">Adicionar à lista</button>
+<div id="lista"></div>
+<div id="acoes"><button id="tirar">Remover marcados</button><button id="zerar">Apagar tudo</button></div>
+</main>
+<script>
+const $=id=>document.getElementById(id),K='lista-mercado-v1';
+let itens=[];
+try{itens=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(itens))}catch(e){}render()}
+function render(){
+  const ordem=[...itens].sort((a,b)=>a.ok-b.ok);
+  $('lista').replaceChildren(...ordem.map(x=>{
+    const d=document.createElement('div'),l=document.createElement('label'),c=document.createElement('input'),s=document.createElement('span'),b=document.createElement('button');
+    d.className='it'+(x.ok?' ok':'');c.type='checkbox';c.checked=x.ok;s.textContent=x.nome;
+    c.onchange=()=>{x.ok=c.checked;save()};
+    b.textContent='✕';b.setAttribute('aria-label','Excluir '+x.nome);
+    b.onclick=()=>{itens=itens.filter(i=>i!==x);save()};
+    l.append(c,s);d.append(l,b);return d}));
+  const n=itens.filter(i=>i.ok).length;
+  $('cont').textContent=itens.length?n+' de '+itens.length+' no carrinho':'Lista vazia';
+  $('acoes').style.display=itens.length?'flex':'none';
+  $('zerar').textContent='Apagar tudo';
+}
+$('add').onclick=()=>{
+  $('txt').value.split('\n').map(t=>t.replace(/^\s*(?:(?:[-*•–]|\[[ xX]?\]|☐|\d+[.)](?=\s))\s*)+/,'').trim()).filter(Boolean)
+    .forEach(nome=>itens.push({nome,ok:false}));
+  $('txt').value='';save();
+};
+$('tirar').onclick=()=>{itens=itens.filter(i=>!i.ok);save()};
+$('zerar').onclick=e=>{if(e.target.textContent==='Apagar tudo'){e.target.textContent='Toque de novo para apagar';return}itens=[];save()};
+render();
+</script>
+</body>
+</html>

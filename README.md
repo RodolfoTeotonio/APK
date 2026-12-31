@@ -9,3 +9,6 @@ Os dados ficam só no celular.
 3. Extraia e instale o `app-debug.apk` (libere "instalar apps desconhecidos").
 
 Obs.: cada build usa uma chave de debug nova. Para atualizar, desinstale a versão anterior (os dados são apagados).
+
+## Lista de Mercado
+Segundo app, na pasta `mercado/`. Baixe o artifact `mercado-apk`.
