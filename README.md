@@ -11,4 +11,4 @@ Os dados ficam só no celular.
 Obs.: cada build usa uma chave de debug nova. Para atualizar, desinstale a versão anterior (os dados são apagados).
 
 ## Lista de Mercado
-Segundo app, na pasta `mercado/`. Baixe o artifact `mercado-apk`.
+Segundo app, na pasta `mercado/`. Baixe o artifact `mercado-apk`. Separa por seção, ordena arrastando e gera relatório mensal. Use "Copiar backup" antes de desinstalar.
